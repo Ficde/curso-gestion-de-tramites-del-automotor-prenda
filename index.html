@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - FICDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo Prendas</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Conceptos básicos sobre informes registrales, bloqueo, y nociones generales del contrato de prenda automotor.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Análisis del uso de informes, prioridad registral y fundamentos del contrato de prenda automotor.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Aplicación de criterios registrales en situaciones reales vinculadas a la constitución y análisis de prendas automotor.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Aplicación operativa del análisis registral y de la constitución de la prenda automotor.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase();
+        }
+
+        // ===== ACTIVIDADES: validaciones de texto simplificadas ===
+const modules = {
+
+    // ===================== SÍNTESIS =====================
+    sintesis: [
+        {
+            type: 'text',
+            badge: 'Estado jurídico del automotor',
+            title: 'Finalidad del certificado de dominio',
+            instruction: 'Explicá para qué se solicita el certificado de estado de dominio de un automotor.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('certific')) c++; // certificado
+                if (v.includes('domini')) c++; // dominio
+                if (v.includes('situacion')) c++; // situación
+                if (v.includes('juridic')) c++; // jurídica
+                if (v.includes('registr')) c++; // registro
+                if (v.includes('titular')) c++; // titular (extra)
+                if (v.includes('gravamen')) c++; // gravámenes (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en conocer qué consta oficialmente en el legajo.',
+            explanation: 'El certificado de dominio permite conocer la situación jurídica del automotor que surge del registro, incluyendo datos del titular y posibles gravámenes.'
+        },
+        {
+            type: 'text',
+            badge: 'Prioridad registral',
+            title: 'Efecto del bloqueo',
+            instruction: '¿Qué efecto produce el bloqueo registral otorgado por el certificado de dominio?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('bloque')) c++; // bloqueo
+                if (v.includes('registral')) c++; // registral
+                if (v.includes('priorid')) c++; // prioridad
+                if (v.includes('vigenc')) c++; // vigencia
+                if (v.includes('suspend')) c++; // suspendiendo (extra)
+                if (v.includes('modific')) c++; // modificar (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en qué ocurre con otros trámites durante ese plazo.',
+            explanation: 'El bloqueo registral otorga prioridad durante su vigencia, suspendiendo otros trámites que intenten modificar la situación jurídica del automotor.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Alcance del certificado',
+            title: 'Información que contiene',
+            instruction: 'Marcá los datos que deben constar en un certificado de dominio.',
+            items: [
+                { text: 'Datos del automotor', correct: true },
+                { text: 'Valor de mercado', correct: false },
+                { text: 'Gravámenes existentes', correct: true },
+                { text: 'Datos del titular', correct: true }
+            ],
+            tutor: 'Pensá en la información jurídica, no comercial.',
+            explanation: 'El certificado de dominio incluye datos del titular, del automotor y la existencia de gravámenes registrados.'
+        },
+        {
+            type: 'text',
+            badge: 'Vigencia del certificado',
+            title: 'Plazo de prioridad',
+            instruction: 'Explicá cuál es el plazo de vigencia del certificado de dominio y por qué es relevante.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('vigenc')) c++; // vigencia
+                if (v.includes('quinc')) c++; // quince
+                if (v.includes('15')) c++; // 15 (alternativa numérica)
+                if (v.includes('dia')) c++; // días
+                if (v.includes('priorid')) c++; // prioridad
+                if (v.includes('habil')) c++; // hábiles (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en un plazo limitado que protege el trámite.',
+            explanation: 'El certificado de dominio tiene una vigencia de quince días hábiles y otorga prioridad para realizar trámites durante ese período.'
+        },
+        {
+            type: 'blanks',
+            badge: 'Pedido de informes',
+            title: 'Diferencia con el certificado',
+            instruction: 
+                'Completá las frases.<br><br>' +
+                'El pedido de informe de dominio se realiza mediante la Solicitud Tipo __________.<br>' +
+                'A diferencia del certificado, el informe no otorga __________ registral.',
+            blanks: ['02', 'prioridad'],
+            tutor: 'Pensá en el efecto que no se produce.',
+            explanation: 'El informe de dominio se solicita con la Solicitud Tipo 02 y no otorga prioridad registral.'
+        },
+        {
+            type: 'text',
+            badge: 'Interés legítimo',
+            title: 'Requisito para solicitar informes',
+            instruction: '¿Qué se entiende por interés legítimo al solicitar un informe de dominio?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('interes')) c++; // interés
+                if (v.includes('legitim')) c++; // legítimo
+                if (v.includes('solicit')) c++; // solicitante, solicita
+                if (v.includes('caracter')) c++; // carácter
+                if (v.includes('motiv')) c++; // motivo (extra)
+                if (v.includes('expli')) c++; // explique (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en justificar por qué se pide el informe.',
+            explanation: 'El interés legítimo implica que el solicitante explique el motivo y el carácter por el cual solicita el informe de dominio.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Modalidades de consulta',
+            title: 'Formas de acceder a la información',
+            instruction: 'Marcá modalidades válidas para consultar la situación registral de un automotor.',
+            items: [
+                { text: 'Certificado de dominio', correct: true },
+                { text: 'Declaración jurada privada', correct: false },
+                { text: 'Pedido de informe', correct: true },
+                { text: 'Consulta de legajo', correct: true }
+            ],
+            tutor: 'Pensá en opciones previstas por el Registro.',
+            explanation: 'La situación registral puede conocerse mediante pedido de informe, consulta de legajo o certificado de dominio.'
+        },
+        {
+            type: 'text',
+            badge: 'Consulta de legajo',
+            title: 'Características del trámite',
+            instruction: 'Explicá en qué consiste la consulta de legajo registral.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('consult')) c++; // consulta
+                if (v.includes('legaj')) c++; // legajo
+                if (v.includes('inform')) c++; // información
+                if (v.includes('verbal')) c++; // verbal
+                if (v.includes('registr')) c++; // Registro
+                if (v.includes('escrit')) c++; // escrito (extra, 'sin informe escrito')
+                return c >= 2;
+            },
+            tutor: 'Pensá en acceso sin entrega de documentación escrita.',
+            explanation: 'La consulta de legajo permite obtener información verbal del Registro sobre la situación del automotor, sin emisión de informe escrito.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Informes registrales',
+            title: 'Características principales',
+            instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
+            items: [
+                { text: 'El pedido de informe impide anotar embargos posteriores.', color: 'red' },
+                { text: 'El certificado de dominio bloquea el legajo.', color: 'green' },
+                { text: 'Ambos informan la situación jurídica del automotor.', color: 'green' }
+            ],
+            tutor: 'Pensá en bloqueo y ausencia de prioridad.',
+            explanation: 'El certificado bloquea el legajo, el informe no otorga prioridad y ambos informan la situación jurídica del automotor.'
+        },
+        {
+            type: 'text',
+            badge: 'Utilidad práctica',
+            title: 'Función preventiva del informe',
+            instruction: 'Explicá por qué es importante solicitar información registral antes de constituir una prenda.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('inform')) c++; // información
+                if (v.includes('registral')) c++; // registral
+                if (v.includes('prevenc')) c++; // prevención, prevenir
+                if (v.includes('prend')) c++; // prenda
+                if (v.includes('verific')) c++; // verificar
+                if (v.includes('riesg')) c++; // riesgos (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en evitar riesgos legales.',
+            explanation: 'Solicitar información registral permite prevenir riesgos y verificar la situación del automotor antes de constituir una prenda.'
+        },
+    ],
+
+    // ===================== ANÁLISIS CRÍTICO =====================
+    analisis: [
+        {
+            type: 'text',
+            badge: 'Evaluación previa del automotor',
+            title: 'Importancia del certificado de dominio',
+            instruction: 'Analizá por qué el certificado de dominio es clave antes de constituir una prenda.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('certific')) c++; // certificado
+                if (v.includes('domini')) c++; // dominio
+                if (v.includes('priorid')) c++; // prioridad
+                if (v.includes('segurid')) c++; // seguridad
+                if (v.includes('juridic')) c++; // jurídica
+                if (v.includes('evit')) c++; // evitando (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en protección frente a otros trámites.',
+            explanation: 'El certificado de dominio otorga prioridad y aporta seguridad jurídica, evitando que otros trámites modifiquen la situación del automotor.'
+        },
+        {
+            type: 'text',
+            badge: 'Diferencias informativas',
+            title: 'Certificado versus informe',
+            instruction: 'Explicá por qué el informe de dominio no reemplaza al certificado de dominio.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('inform')) c++; // informe, información
+                if (v.includes('bloque')) c++; // bloqueo
+                if (v.includes('priorid')) c++; // prioridad
+                if (v.includes('certific')) c++; // certificado (extra)
+                if (v.includes('gener')) c++; // genera (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en lo que uno hace y el otro no.',
+            explanation: 'El informe de dominio brinda información, pero no genera bloqueo ni prioridad, a diferencia del certificado de dominio.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Uso incorrecto de informes',
+            title: 'Riesgos para la prenda',
+            instruction: 'Marcá riesgos de constituir una prenda solo con un informe de dominio.',
+            items: [
+                { text: 'Anulación automática del contrato', correct: false },
+                { text: 'Pérdida de prioridad', correct: true },
+                { text: 'Ingreso de embargos posteriores', correct: true },
+                { text: 'Falta de bloqueo registral', correct: true }
+            ],
+            tutor: 'Pensá en lo que puede pasar después.',
+            explanation: 'Sin certificado de dominio pueden ingresar embargos posteriores, perderse la prioridad y no existir bloqueo registral.'
+        },
+        {
+            type: 'text',
+            badge: 'Vigencia limitada',
+            title: 'Gestión del plazo',
+            instruction: 'Analizá cómo influye la vigencia del certificado de dominio en la planificación del trámite.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('vigenc')) c++; // vigencia
+                if (v.includes('plaz')) c++; // plazo
+                if (v.includes('priorid')) c++; // prioridad
+                if (v.includes('gestion')) c++; // gestionar (extra)
+                if (v.includes('manten')) c++; // mantener (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en actuar dentro del tiempo disponible.',
+            explanation: 'La vigencia del certificado obliga a gestionar el trámite dentro del plazo para mantener la prioridad registral.'
+        },
+        {
+            type: 'blanks',
+            badge: 'Solicitud Tipo 02',
+            title: 'Función y alcance',
+            instruction: 
+                'Completá las frases.<br><br>' +
+                'La Solicitud Tipo 02 permite pedir __________ de dominio.<br>' +
+                'Este pedido no genera __________ registral.',
+            blanks: ['informes', 'prioridad'],
+            tutor: 'Pensá en información sin bloqueo.',
+            explanation: 'La Solicitud Tipo 02 permite pedir informes de dominio, pero no genera prioridad registral.'
+        },
+        {
+            type: 'text',
+            badge: 'Intervención del mandatario',
+            title: 'Requisitos en la solicitud',
+            instruction: 'Explicá qué debe aclarar un mandatario al solicitar un informe de dominio.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('mandatari')) c++; // mandatario
+                if (v.includes('caracter')) c++; // carácter
+                if (v.includes('represent')) c++; // representa
+                if (v.includes('aclar')) c++; // aclarar (extra)
+                if (v.includes('solicit')) c++; // solicitar (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en cómo se identifica ante el Registro.',
+            explanation: 'El mandatario debe aclarar su carácter y a quién representa al solicitar el informe de dominio.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Tipos de informes',
+            title: 'Modalidades disponibles',
+            instruction: 'Marcá tipos de informes previstos en el régimen registral.',
+            items: [
+                { text: 'Informe urgente', correct: true },
+                { text: 'Informe comercial', correct: false },
+                { text: 'Informe histórico', correct: true },
+                { text: 'Informe nominal', correct: true }
+            ],
+            tutor: 'Pensá en informes reconocidos por el Registro.',
+            explanation: 'El sistema registral prevé informes histórico, nominal y urgente, según el alcance solicitado.'
+        },
+        {
+            type: 'text',
+            badge: 'Informe urgente',
+            title: 'Utilidad práctica',
+            instruction: '¿Cuándo resulta conveniente solicitar un informe de estado de dominio urgente?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('urgent')) c++; // urgente
+                if (v.includes('rapid')) c++; // rapidez, rápido
+                if (v.includes('mism')) c++; // mismo (día)
+                if (v.includes('dia')) c++; // día
+                if (v.includes('necesit')) c++; // necesita (extra)
+                if (v.includes('inmediat')) c++; // inmediata (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en situaciones que no admiten espera.',
+            explanation: 'El informe urgente es útil cuando se necesita rapidez, ya que se expide el mismo día de su solicitud.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Análisis de prioridad',
+            title: 'Efectos registrales',
+            instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
+            items: [
+                { text: 'La vigencia del certificado es limitada.', color: 'green' },
+                { text: 'El informe de dominio bloquea el legajo.', color: 'red' },
+                { text: 'El certificado de dominio otorga prioridad registral.', color: 'green' }
+            ],
+            tutor: 'Pensá en bloqueo y plazo.',
+            explanation: 'El certificado de dominio otorga prioridad, el informe no bloquea y la vigencia es limitada.'
+        },
+        {
+            type: 'text',
+            badge: 'Rol del gestor',
+            title: 'Decisiones estratégicas',
+            instruction: '¿Cómo influye el criterio del gestor en la correcta constitución de una prenda?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('criteri')) c++; // criterio
+                if (v.includes('profesional')) c++; // profesional
+                if (v.includes('prevenc')) c++; // prevención, prevenir
+                if (v.includes('prend')) c++; // prenda
+                if (v.includes('riesg')) c++; // riesgos (extra)
+                if (v.includes('asegur')) c++; // asegurar (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en anticiparse a riesgos.',
+            explanation: 'El criterio profesional del gestor permite prevenir riesgos y asegurar una correcta constitución de la prenda.'
+        },
+    ],
+
+    // ===================== ESCENARIOS =====================
+    escenarios: [
+        {
+            type: 'text',
+            badge: 'Solicitud de crédito prendario',
+            title: 'Verificación previa del dominio',
+            instruction: 'Un cliente desea constituir una prenda para obtener un crédito. Analizá cómo debe proceder el gestor antes de iniciar el trámite.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('certific')) c++; // certificado
+                if (v.includes('domini')) c++; // dominio
+                if (v.includes('priorid')) c++; // prioridad
+                if (v.includes('verific')) c++; // verificación, verificar
+                if (v.includes('situacion')) c++; // situación (extra)
+                if (v.includes('solicit')) c++; // solicitar (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en asegurar la situación jurídica antes de avanzar.',
+            explanation: 'El gestor debe solicitar el certificado de dominio para verificar la situación jurídica del automotor y asegurar prioridad antes de constituir la prenda.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Conductas profesionales',
+            title: 'Uso correcto de informes',
+            instruction: 'Indicá si las conductas son correctas o incorrectas.',
+            items: [
+                { text: 'Constituir la prenda solo con un informe de dominio.', color: 'red' },
+                { text: 'Solicitar certificado de dominio antes de inscribir la prenda.', color: 'green' },
+                { text: 'Controlar la vigencia del certificado solicitado.', color: 'green' }
+            ],
+            tutor: 'Pensá en prioridad y seguridad jurídica.',
+            explanation: 'La conducta correcta implica solicitar certificado de dominio, controlar su vigencia y no basarse solo en informes.'
+        },
+        {
+            type: 'text',
+            badge: 'Plazo del certificado',
+            title: 'Impacto en la gestión',
+            instruction: 'Analizá qué ocurre si vence el certificado de dominio antes de inscribir la prenda.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('vencimient')) c++; // vencimiento, vence
+                if (v.includes('priorid')) c++; // prioridad
+                if (v.includes('tramit')) c++; // trámite
+                if (v.includes('pierd')) c++; // pierde (extra)
+                if (v.includes('nuev')) c++; // nuevo (extra)
+                if (v.includes('solicit')) c++; // solicitar (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en la pérdida del efecto protector.',
+            explanation: 'Si el certificado vence, se pierde la prioridad y debe solicitarse uno nuevo antes de continuar el trámite de prenda.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Riesgos del vencimiento',
+            title: 'Consecuencias registrales',
+            instruction: 'Marcá consecuencias del vencimiento del certificado de dominio.',
+            items: [
+                { text: 'Necesidad de nuevo certificado', correct: true },
+                { text: 'Bloqueo automático', correct: false },
+                { text: 'Pérdida de prioridad', correct: true },
+                { text: 'Ingreso de nuevos gravámenes', correct: true }
+            ],
+            tutor: 'Pensá en lo que deja de proteger al trámite.',
+            explanation: 'El vencimiento genera pérdida de prioridad, permite ingreso de gravámenes y obliga a solicitar un nuevo certificado.'
+        },
+        {
+            type: 'text',
+            badge: 'Informe urgente',
+            title: 'Uso en operaciones inmediatas',
+            instruction: '¿En qué situación resulta útil solicitar un informe de dominio urgente en una operación prendaria?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('urgent')) c++; // urgente
+                if (v.includes('rapid')) c++; // rapidez
+                if (v.includes('inform')) c++; // información
+                if (v.includes('inmediat')) c++; // inmediata (extra)
+                if (v.includes('mism')) c++; // mismo (día) (extra)
+                if (v.includes('priorid')) c++; // prioridad (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en tiempos ajustados.',
+            explanation: 'El informe urgente resulta útil cuando se necesita información rápida para una operación inmediata, aunque no otorgue prioridad.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Alcance de los informes',
+            title: 'Limitaciones prácticas',
+            instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
+            items: [
+                { text: 'El informe urgente otorga bloqueo registral.', color: 'red' },
+                { text: 'El informe urgente se expide el mismo día.', color: 'green' },
+                { text: 'El informe urgente reemplaza al certificado de dominio.', color: 'red' }
+            ],
+            tutor: 'Pensá en rapidez sin prioridad.',
+            explanation: 'El informe urgente se expide rápido, pero no reemplaza al certificado ni otorga bloqueo registral.'
+        },
+        {
+            type: 'text',
+            badge: 'Interés legítimo',
+            title: 'Análisis del solicitante',
+            instruction: 'Analizá por qué el Registro exige interés legítimo al pedir un informe de dominio.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('interes')) c++; // interés
+                if (v.includes('legitim')) c++; // legítimo
+                if (v.includes('justific')) c++; // justificación, justifica
+                if (v.includes('solicit')) c++; // solicitud
+                if (v.includes('control')) c++; // controlar (extra)
+                if (v.includes('uso')) c++; // uso (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en evitar consultas indiscriminadas.',
+            explanation: 'El interés legítimo justifica la solicitud y permite al Registro controlar el uso adecuado de la información.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Solicitud por mandatario',
+            title: 'Datos obligatorios',
+            instruction: 'Marcá datos que debe consignar un mandatario al pedir un informe.',
+            items: [
+                { text: 'Destino del crédito', correct: false },
+                { text: 'Carácter con el que actúa', correct: true },
+                { text: 'Datos del automotor', correct: true },
+                { text: 'Representado', correct: true }
+            ],
+            tutor: 'Pensá en identificación y representación.',
+            explanation: 'El mandatario debe indicar su carácter, a quién representa y los datos del automotor solicitado.'
+        },
+        {
+            type: 'text',
+            badge: 'Prenda con gravámenes',
+            title: 'Decisión del gestor',
+            instruction: 'Analizá cómo debe actuar el gestor si el certificado de dominio informa la existencia de otros gravámenes.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('gravamen')) c++; // gravámenes
+                if (v.includes('evalu')) c++; // evaluación, evaluar
+                if (v.includes('prend')) c++; // prenda
+                if (v.includes('priorid')) c++; // prioridad (extra)
+                if (v.includes('convenienc')) c++; // conveniencia (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en el orden de prioridades.',
+            explanation: 'Ante otros gravámenes, el gestor debe evaluar la conveniencia de la prenda y su prioridad antes de continuar.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Evaluación final',
+            title: 'Seguridad jurídica',
+            instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
+            items: [
+                { text: 'La prioridad protege la constitución de la prenda.', color: 'green' },
+                { text: 'La prenda puede inscribirse sin verificar gravámenes.', color: 'red' },
+                { text: 'El certificado de dominio aporta seguridad jurídica.', color: 'green' }
+            ],
+            tutor: 'Pensá en prevención y control.',
+            explanation: 'La seguridad jurídica se logra verificando gravámenes y asegurando prioridad antes de constituir la prenda.'
+        },
+    ],
+
+    // ===================== PRÁCTICA =====================
+    practica: [
+        {
+            type: 'checklist',
+            badge: 'Inicio del trámite prendario',
+            title: 'Controles previos indispensables',
+            instruction: 'Marcá los controles que el gestor debe realizar antes de iniciar una prenda.',
+            items: [
+                { text: 'Solicitar certificado de dominio', correct: true },
+                { text: 'Constituir prenda sin bloqueo', correct: false },
+                { text: 'Verificar vigencia del certificado', correct: true },
+                { text: 'Analizar gravámenes existentes', correct: true }
+            ],
+            tutor: 'Pensá en asegurar prioridad y conocer riesgos.',
+            explanation: 'El inicio correcto exige solicitar certificado de dominio, verificar su vigencia y analizar gravámenes para asegurar prioridad.'
+        },
+        {
+            type: 'text',
+            badge: 'Constitución de la prenda',
+            title: 'Elementos esenciales del acto prendario',
+            instruction: 'Explicá qué elementos deben verificarse para que la constitución de una prenda sea válida.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('prend')) c++; // prenda
+                if (v.includes('part')) c++; // partes
+                if (v.includes('oblig')) c++; // obligación
+                if (v.includes('garantiz')) c++; // garantizada (extra)
+                if (v.includes('identific')) c++; // identificarse (extra)
+                if (v.includes('vinc')) c++; // vincularla (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en qué se garantiza y quiénes intervienen.',
+            explanation: 'Para que la prenda sea válida deben identificarse correctamente las partes, establecer la obligación garantizada y vincularla al automotor afectado.'
+        },
+        {
+            type: 'blanks',
+            badge: 'Solicitudes registrales',
+            title: 'Uso correcto',
+            instruction: 
+                'Completá las frases.<br><br>' +
+                'El certificado de dominio otorga __________ registral.<br>' +
+                'El informe de dominio solo brinda __________.',
+            blanks: ['prioridad', 'informacion'],
+            tutor: 'Pensá en efecto y alcance de cada pedido.',
+            explanation: 'El certificado de dominio otorga prioridad registral, mientras que el informe solo brinda información.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Control de vigencia',
+            title: 'Efectos del vencimiento',
+            instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
+            items: [
+                { text: 'Debe solicitarse un nuevo certificado si vence.', color: 'green' },
+                { text: 'La prenda puede inscribirse igual con certificado vencido.', color: 'red' },
+                { text: 'El vencimiento del certificado elimina la prioridad.', color: 'green' }
+            ],
+            tutor: 'Pensá en el plazo y su impacto.',
+            explanation: 'El vencimiento elimina la prioridad y obliga a solicitar un nuevo certificado antes de inscribir la prenda.'
+        },
+        {
+            type: 'text',
+            badge: 'Evaluación de riesgos',
+            title: 'Gravámenes existentes',
+            instruction: 'Explicá cómo influyen los gravámenes previos en la constitución de una prenda.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('gravamen')) c++; // gravámenes
+                if (v.includes('priorid')) c++; // prioridad
+                if (v.includes('evalu')) c++; // evaluación, evaluarse
+                if (v.includes('prend')) c++; // prenda (extra)
+                if (v.includes('influy')) c++; // influyen (extra)
+                if (v.includes('exist')) c++; // existentes (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en el orden registral.',
+            explanation: 'Los gravámenes existentes influyen en la prioridad y deben evaluarse antes de constituir una prenda.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Informe de dominio',
+            title: 'Usos prácticos',
+            instruction: 'Marcá situaciones en las que resulta útil solicitar un informe de dominio.',
+            items: [
+                { text: 'Consulta previa sin bloqueo', correct: true },
+                { text: 'Otorgar prioridad registral', correct: false },
+                { text: 'Análisis informativo inicial', correct: true },
+                { text: 'Verificación rápida', correct: true }
+            ],
+            tutor: 'Pensá en información sin efectos registrales.',
+            explanation: 'El informe de dominio es útil para consultas previas, análisis informativo y verificación rápida sin prioridad.'
+        },
+        {
+            type: 'text',
+            badge: 'Rol del gestor',
+            title: 'Prevención de errores',
+            instruction: '¿Cómo puede el gestor prevenir errores en la constitución de una prenda?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('control')) c++; // control
+                if (v.includes('prevenc')) c++; // prevención
+                if (v.includes('gestion')) c++; // gestión
+                if (v.includes('plaz')) c++; // plazos (extra)
+                if (v.includes('document')) c++; // documentación (extra)
+                if (v.includes('anticip')) c++; // anticiparse (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en anticiparse a problemas.',
+            explanation: 'El gestor previene errores mediante control, prevención y correcta gestión de la documentación y plazos.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Uso de informes',
+            title: 'Alcances reales',
+            instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
+            items: [
+                { text: 'El certificado de dominio bloquea el legajo.', color: 'green' },
+                { text: 'El informe urgente otorga prioridad.', color: 'red' },
+                { text: 'El informe urgente se entrega el mismo día.', color: 'green' }
+            ],
+            tutor: 'Pensá en rapidez y efectos registrales.',
+            explanation: 'El informe urgente es rápido pero no otorga prioridad, mientras que el certificado bloquea el legajo.'
+        },
+        {
+            type: 'text',
+            badge: 'Inscripción de la prenda',
+            title: 'Cierre del trámite',
+            instruction: 'Explicá qué condiciones deben cumplirse para cerrar correctamente la inscripción de una prenda.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('inscri')) c++; // inscripción
+                if (v.includes('priorid')) c++; // prioridad
+                if (v.includes('registr')) c++; // registro
+                if (v.includes('document')) c++; // documentación (extra)
+                if (v.includes('complet')) c++; // completa (extra)
+                if (v.includes('vigent')) c++; // vigente (extra)
+                return c >= 2;
+            },
+            tutor: 'Pensá en requisitos completos y vigentes.',
+            explanation: 'La inscripción correcta requiere documentación completa, prioridad vigente y presentación adecuada en el registro.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Evaluación final',
+            title: 'Prenda correctamente constituida',
+            instruction: 'Marcá indicadores de una prenda correctamente constituida.',
+            items: [
+                { text: 'Falta de control previo', correct: false },
+                { text: 'Prioridad asegurada', correct: true },
+                { text: 'Gravámenes evaluados', correct: true },
+                { text: 'Certificado vigente', correct: true }
+            ],
+            tutor: 'Pensá en control, análisis y prioridad.',
+            explanation: 'Una prenda correcta se basa en certificado vigente, prioridad asegurada y evaluación de gravámenes.'
+        }
+    ]
+};
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value);
+                    const ans = normalizar(inp.dataset.ans);
+                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
