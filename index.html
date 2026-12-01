@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Espacio de Repaso - FICDE</title>
+    <title>Espacio de Repaso - MOD PRENDAS</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -363,7 +363,7 @@
                 <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
                 <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
             </div>
-            <div class="module-tag">Módulo Prendas</div>
+            <div class="module-tag">Módulo: PRENDAS</div>
         </header>
 
         <div id="selectionScreen">
@@ -379,25 +379,25 @@
                 <div class="block-card" onclick="startModule('sintesis')">
                     <div class="block-icon">🧠</div>
                     <div class="block-title">Síntesis</div>
-                    <div class="block-desc">Conceptos básicos sobre informes registrales, bloqueo, y nociones generales del contrato de prenda automotor.</div>
+                    <div class="block-desc">certificado de estado de dominio, reserva de prioridad, informe de dominio, consulta de legajo, Formulario 57 e informes especiales, concepto de prenda registral y tipos de prenda.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('analisis')">
                     <div class="block-icon">🔍</div>
                     <div class="block-title">Análisis Crítico</div>
-                    <div class="block-desc">Análisis del uso de informes, prioridad registral y fundamentos del contrato de prenda automotor.</div>
+                    <div class="block-desc">vencimiento de reserva de prioridad, confusión entre informe y certificado, omisión del asentimiento conyugal, fallas en especificaciones esenciales, vicios en prendas sucesivas y falta de CUIT/CUIL del acreedor.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('escenarios')">
                     <div class="block-icon">🎬</div>
                     <div class="block-title">Escenarios</div>
-                    <div class="block-desc">Aplicación de criterios registrales en situaciones reales vinculadas a la constitución y análisis de prendas automotor.</div>
+                    <div class="block-desc">venta con certificado de dominio, trámite de informe urgente en mostrador, pedido de informe histórico por dudas de titularidad, inscripción de prenda con crédito bancario y gestión de Formulario 57 .</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('practica')">
                     <div class="block-icon">⚡</div>
                     <div class="block-title">Práctica</div>
-                    <div class="block-desc">Aplicación operativa del análisis registral y de la constitución de la prenda automotor.</div>
+                    <div class="block-desc">llenado de la Solicitud Tipo 03, uso del SITE para certificado electrónico, solicitud de informe urgente con ST 99, registro de endoso de prenda y armado de legajos.</div>
                 </div>
             </div>
         </div>
@@ -500,675 +500,549 @@
         }
 
         // ===== ACTIVIDADES: validaciones de texto simplificadas ===
-const modules = {
+// ===== ACTIVIDADES =====
+        const modules = {
+            sintesis: [
+                {
+                    type: 'text',
+                    badge: "Resguardo registral",
+                    title: "Función del certificado de dominio",
+                    instruction: "Define el concepto del certificado de dominio y el efecto de reserva de prioridad en el registro.",
+                    tutor: "Considera que la petición genera la protección temporal conocida como bloqueo registral.",
+                    explanation: "La expedición del certificado otorga reserva de prioridad mediante el bloqueo registral.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["reserv", "priori", "bloque", "expedi", "certif", "otorga", "median", "regist", "define", "concep"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: "Plazos de protección",
+                    title: "Vigencia y horario de prioridad",
+                    instruction: "Clasifica el plazo de vigencia del certificado de dominio y la extensión horaria de la reserva.",
+                    tutor: "Repasa el lapso de 15 días hábiles administrativos y el horario del día siguiente al vencimiento.",
+                    explanation: "La vigencia alcanza los 15 días hábiles conservando la prioridad en las primeras dos horas.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["vigenc", "habile", "priori", "alcanz", "dias", "conser", "primer", "horas", "clasif", "plazo"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Emisión y plataformas",
+                    title: "Expedición presencial y electrónica",
+                    instruction: "Selecciona los tres requisitos de expedición del certificado por vía física y a través del SITE.",
+                    items: [
+                        { text: "Emisión en tres ejemplares firmados y sellados dentro de las 24 horas en papel", correct: true },
+                        { text: "Suscripción electrónica con código de validación al solicitarse por plataforma SITE", correct: true },
+                        { text: "Consignación del número de certificado en observaciones de la Solicitud Tipo", correct: true },
+                        { text: "Entrega inmediata de una copia simple no certificada sin arancel previo", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Agrupa los tres ejemplares en papel, la validación del SITE y el asiento en observaciones.",
+                    explanation: "Tramitar en papel o por SITE exige firma oficial y asentar el certificado en observaciones."
+                },
+                {
+                    type: 'text',
+                    badge: "Carácter informativo",
+                    title: "Función del informe de dominio",
+                    instruction: "Detalla las características del informe de estado de dominio y la legitimación exigida para pedirlo.",
+                    tutor: "Observa que cualquier persona puede solicitarlo pero no otorga reserva de prioridad frente a otros trámites.",
+                    explanation: "Emitir un informe permite la legitimación general sin conceder prioridad registral.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["inform", "legiti", "priori", "emitir", "permit", "genera", "conced", "regist", "detall", "caract"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: "Examen directo",
+                    title: "Consulta de legajo y profesionales",
+                    instruction: "Completar la frase<br><br>La consulta personal del legajo en el Registro Seccional se peticiona con la Solicitud Tipo TP, TPM o _____, estando exentos de presentarla los mandatarios matriculados y ________ al acreditar su _________.",
+                    blanks: ["02", "abogados", "matrícula"],
+                    tutor: "Recuerda el formulario tipo de la consulta y la excepción para profesionales con credencial.",
+                    explanation: "Presentar el formulario 02 o acreditar la matrícula de abogados habilita la consulta."
+                },
+                {
+                    type: 'text',
+                    badge: "Trámites a distancia",
+                    title: "Procedimiento con Formulario 57",
+                    instruction: "Expone la mecánica para tramitar un informe de dominio en una jurisdicción distinta mediante el Formulario 57.",
+                    tutor: "Analiza la intermediación entre Registros Seccionales utilizando el sistema ACE.",
+                    explanation: "Solicitar informes en otra jurisdicción requiere el formulario 57 canalizado por el sistema ACE.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["jurisd", "formul", "sistem", "solici", "inform", "requie", "canali", "expone", "mecani", "tramit"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Modalidades informativas",
+                    title: "Informes histórico y nominal",
+                    instruction: "Identifica las tres pautas técnico registrales para solicitar un informe histórico o un informe nominal.",
+                    items: [
+                        { text: "Presentación de la Solicitud Tipo 02 ante el Registro Seccional correspondiente", correct: true },
+                        { text: "Asentamiento expreso de la leyenda Informe Histórico o Informe Nominal en rubro E", correct: true },
+                        { text: "Detalle de los titulares anteriores o datos completos de la persona consultada", correct: true },
+                        { text: "Otorgamiento automático de reserva de prioridad sobre el automotor por 30 días", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Busca el formulario 02, la leyenda en el rubro E de declaraciones y los datos requeridos.",
+                    explanation: "Ingresar la Solicitud 02, marcar el informe y precisar los datos del titular aprueba el trámite."
+                },
+                {
+                    type: 'text',
+                    badge: "Peticiones prioritarias",
+                    title: "Informe de estado de dominio urgente",
+                    instruction: "Describe las condiciones de presentación del informe urgente ingresado en las primeras horas del día.",
+                    tutor: "Contempla la Solicitud Tipo 99 acompañada del formulario base dentro de las tres primeras horas de atención.",
+                    explanation: "Tramitar el informe urgente con el formulario 99 garantiza el despacho en la misma jornada.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["urgent", "formul", "despac", "tramit", "inform", "garant", "jornad", "descri", "condic", "presen"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Garantía real",
+                    title: "Concepto de prenda con registro",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "La prenda con registro es un derecho real sobre bienes muebles que permanecen en poder del deudor", color: "green" },
+                        { text: "El contrato de prenda registral exige la entrega física e inmediata del automotor al acreedor", color: "red" },
+                        { text: "El régimen prendario se rige por la Ley 12.962 y las disposiciones del Código Civil y Comercial", color: "green" },
+                        { text: "La prenda con registro sobre un automotor puede constituirse mediante un contrato verbal informal", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Repasa la naturaleza del derecho real de garantía sin desplazamiento del bien.",
+                    explanation: "Constituir prenda con registro mantiene la posesión del deudor bajo norma legal."
+                },
+                {
+                    type: 'text',
+                    badge: "Variantes de garantía",
+                    title: "Prenda sucesiva y de cosas ajenas",
+                    instruction: "Sintetiza las condiciones para constituir prendas sucesivas sobre un mismo bien o sobre cosas ajenas.",
+                    tutor: "Aborda la conformidad del primer acreedor y la regla de prelación por fecha de constitución.",
+                    explanation: "Registrar prendas sucesivas requiere el consentimiento previo para determinar la prioridad.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["sucesi", "consen", "priori", "regist", "prenda", "requie", "previo", "determ", "sintet", "condic"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            analisis: [
+                {
+                    type: 'text',
+                    badge: "Pérdida de resguardo",
+                    title: "Caducidad de la reserva de prioridad",
+                    instruction: "Examina los riesgos jurídicos cuando caduca el plazo del certificado de dominio antes de ingresar la transferencia.",
+                    tutor: "Analiza el ingreso desprotegido del trámite frente a embargos u otras medidas cautelares posteriores.",
+                    explanation: "La caducidad de la reserva expone a perder la prioridad frente a embargos de terceros.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["caduci", "priori", "embarg", "reserv", "expone", "perder", "frente", "tercer", "examin", "riesgo"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: "Confusión conceptual",
+                    title: "Diferencias entre informe y certificado",
+                    instruction: "Evalúa los perjuicios que causa solicitar un simple informe pensando que otorga bloqueo registral.",
+                    tutor: "Reflexiona sobre la falta de reserva de prioridad del informe frente a ventas o gravámenes simultáneos.",
+                    explanation: "Solicitar un informe no genera el bloqueo necesario para la protección del comprador.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["inform", "bloque", "protec", "solici", "genera", "necesa", "compra", "evalua", "perjui", "causa"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Deficiencias en garantidos",
+                    title: "Omisión de datos esenciales del contrato",
+                    instruction: "Distingue los tres vicios formales que provocan la observación del contrato de prenda registral.",
+                    items: [
+                        { text: "Omisión del monto del crédito", correct: true },
+                        { text: "tasa de interés o condiciones de pago acordadas", correct: true },
+                        { text: "Identificación incompleta del bien prendado o de los datos del deudor y acreedor", correct: true },
+                        { text: "Falta de especificación de los privilegios y seguros vigentes sobre el bien", correct: true },
+                        { text: "Presentación del contrato en el formulario oficial Solicitud Tipo 03 con tres copias", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Busca la falta de cuantía de deuda, errores de individualización del vehículo y omisiones de seguros.",
+                    explanation: "La omisión del monto, la mala identificación y obviar seguros paralizan el contrato."
+                },
+                {
+                    type: 'text',
+                    badge: "Vicios de disposición",
+                    title: "Falta de asentimiento conyugal en prenda",
+                    instruction: "Cuestiona los efectos de constituir prenda sobre un automotor ganancial sin el consentimiento del cónyuge.",
+                    tutor: "Analiza el artículo 470 del CCyCN y la exigencia de aval del cónyuge para gravar el bien.",
+                    explanation: "Gravar un bien ganancial sin el asentimiento conyugal provoca el rechazo registral.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["gananc", "asenti", "rechaz", "gravar", "bien", "conyug", "provoc", "regist", "cuesti", "efecto"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: "Conflicto de acreedores",
+                    title: "Inobservancia en prendas sucesivas",
+                    instruction: "Completar la frase<br><br>La constitución de una segunda prenda sin el consentimiento del primer acreedor o sin custodia común vulnera el orden de _________, provocando la ___________ de la inscripción o la postergación del _______.",
+                    blanks: ["prelación", "observación", "crédito"],
+                    tutor: "Recuerda el requisito de conformidad para alterar o compartir el rango prendario.",
+                    explanation: "Violar la prelación causa la observación del trámite afectando el cobro del crédito."
+                },
+                {
+                    type: 'text',
+                    badge: "Impugnación de garantía",
+                    title: "Riesgos en prenda de cosa ajena",
+                    instruction: "Señala las consecuencias de constituir prenda sobre un vehículo que no pertenece al constituyente.",
+                    tutor: "Considera el derecho del verdadero dueño a reclamar la entrega y la exigencia de sustitución de garantía.",
+                    explanation: "Empeñar una cosa ajena faculta al dueño a la restitución habilitando el reclamo del saldo.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["ajena", "restit", "reclam", "empena", "cosa", "facult", "dueno", "habili", "saldo", "senala"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Errores de minuta",
+                    title: "Fallas en la Solicitud Tipo 03",
+                    instruction: "Reconoce las tres faltas procedimentales al utilizar la Solicitud Tipo 03 en escrituras públicas de prenda.",
+                    items: [
+                        { text: "Falta de suscripción del formulario por el escribano interviniente en el acto", correct: true },
+                        { text: "Omisión de adjuntar el testimonio de la escritura pública original con dos fotocopias", correct: true },
+                        { text: "Presentación del contrato con tachaduras no salvadas en el cuerpo del formulario", correct: true },
+                        { text: "Acompañamiento de la constancia de CUIT del acreedor emitida por el sitio web de ARCA", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Identifica la falta de firma del escribano, la ausencia de copias de la escritura y tachaduras sin salvar.",
+                    explanation: "La falta de firma del escribano, la falta de fotocopias y las tachaduras invalidan la minuta."
+                },
+                {
+                    type: 'text',
+                    badge: "Omisión tributaria",
+                    title: "Falta de CUIT o CUIL del acreedor",
+                    instruction: "Analiza los efectos administrativos de omitir la constancia de CUIT o CUIL del acreedor en la prenda.",
+                    tutor: "Aborda la exigencia de la normativa fiscal para validar la identidad de las partes contratantes.",
+                    explanation: "Omitir la constancia de CUIT frena la identificación fiscal derivando en la suspensión.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["consta", "identi", "suspen", "omitir", "cuit", "frena", "fiscal", "deriva", "analiz", "efecto"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Reglas de pluralidad",
+                    title: "Errores en firma de deudores y condóminos",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "En caso de pluralidad de deudores basta con la firma de uno solo en la Solicitud Tipo 03", color: "green" },
+                        { text: "Es obligatorio certificar la firma del cónyuge aunque el vehículo sea propio del deudor", color: "red" },
+                        { text: "La falta de datos del cónyuge del deudor no impide dar curso a la inscripción de la prenda", color: "green" },
+                        { text: "Si firman dos deudores el Registro rechaza el trámite por exceso de suscripciones", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Repasa la regla de simplificación de firmas para deudores y condóminos en la prenda.",
+                    explanation: "Validar la firma de un deudor habilita la prenda simplificando la inscripción."
+                },
+                {
+                    type: 'text',
+                    badge: "Inoponibilidad del endoso",
+                    title: "Omitir la notificación del endoso al deudor",
+                    instruction: "Juzga la invalidez de transferir un crédito prendario por endoso sin notificar fehacientemente al deudor.",
+                    tutor: "Reflexiona sobre la necesidad del telegrama o carta documento para exigir el pago al nuevo acreedor.",
+                    explanation: "La falta de notificación del endoso genera la inoponibilidad del cobro al deudor.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["endoso", "notifi", "inopon", "falta", "genera", "cobro", "deudor", "juzga", "invali", "transf"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            escenarios: [
+                {
+                    type: 'text',
+                    badge: "Protección de compraventa",
+                    title: "Reserva de prioridad solicitada por el titular",
+                    instruction: "Resuelve los pasos que debe coordinar el gestor cuando el titular pide el certificado para transferir.",
+                    tutor: "Orienta la solicitud presencial o por SITE y el asentamiento del nombre del comprador en la Solicitud 02.",
+                    explanation: "Tramitar el certificado antes de la transferencia garantiza el bloqueo del dominio.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["certif", "transf", "bloque", "tramit", "antes", "garant", "domini", "resuel", "pasos", "debe"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Cierre operativo veloz",
+                    title: "Solicitud de informe urgente en mostrador",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "El informe urgente se presenta en las primeras tres horas con Solicitud Tipo 99", color: "green" },
+                        { text: "La Solicitud Tipo 99 requiere certificación de firma ante escribano público", color: "red" },
+                        { text: "El Registro Seccional entrega el informe urgente el mismo día antes del cierre", color: "green" },
+                        { text: "Pedir un informe urgente bloquea el legajo impidiendo embargos por 15 días", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Confirma los plazos de entrega y la dispensa de certificación en la Solicitud Tipo 99.",
+                    explanation: "Presentar el informe urgente con el formulario 99 obtiene respuesta en el día."
+                },
+                {
+                    type: 'text',
+                    badge: "Auditoría de antecedentes",
+                    title: "Pedido de informe histórico por dudas",
+                    instruction: "Precisa el procedimiento para obtener el historial completo de propietarios de un vehículo usado.",
+                    tutor: "Abarca el uso de la Solicitud Tipo 02 con la leyenda Informe Histórico en el rubro de declaraciones.",
+                    explanation: "Solicitar el informe histórico revela la nómina de titulares y sus fechas de dominio.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["histor", "titula", "fechas", "solici", "inform", "revela", "nomina", "domini", "precis", "proced"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Consulta sobre sociedades",
+                    title: "Verificación de informe nominal",
+                    instruction: "Puntualiza las tres acciones requeridas para investigar los vehículos registrados a nombre de una empresa.",
+                    items: [
+                        { text: "Consignación de la leyenda Informe Nominal en el rubro E de la Solicitud Tipo 02", correct: true },
+                        { text: "Acompañamiento de la denominación social completa y CUIT de la persona jurídica", correct: true },
+                        { text: "Retiro del ejemplar original firmado y sellado por el Encargado del Registro", correct: true },
+                        { text: "Exigencia de un oficio judicial firmado por juez comercial como único medio habilitado", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Agrupa la Solicitud 02, los datos fiscales de la sociedad y el retiro del informe.",
+                    explanation: "Pedir el informe nominal especificando la sociedad y CUIT emite el ejemplar oficial."
+                },
+                {
+                    type: 'text',
+                    badge: "Financiación automotor",
+                    title: "Constitución de prenda por saldo de precio",
+                    instruction: "Orienta la tramitación registral al inscribir la compraventa junto con la prenda a favor de la concesionaria.",
+                    tutor: "Explica la presentación conjunta de la Solicitud Tipo 08 y Solicitud Tipo 03 para garantizar el saldo.",
+                    explanation: "Ingresar la prenda en el formulario 03 asegura la financiación del vehículo.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["prenda", "financ", "formul", "ingres", "asegur", "vehicu", "orient", "tramit", "regist", "inscri"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Trámite interjurisdiccional",
+                    title: "Pedido de informe en Registro no radicante",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "El Formulario 57 permite pedir informes en Registros de distinta jurisdicción", color: "green" },
+                        { text: "La firma del peticionante en el Formulario 57 está exenta de certificación", color: "red" },
+                        { text: "Los Registros se comunican la solicitud a través del sistema electrónico ACE", color: "green" },
+                        { text: "El Formulario 58 sigue utilizándose habitualmente para pedir informes por fax", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Repasa el circuito del Formulario 57 y la comunicación electrónica mediante el sistema ACE.",
+                    explanation: "El uso del formulario 57 canaliza la solicitud entre Registros mediante ACE."
+                },
+                {
+                    type: 'text',
+                    badge: "Garantías múltiples",
+                    title: "Inscripción de segunda prenda sucesiva",
+                    instruction: "Elige la secuencia correcta para registrar una nueva prenda a favor de un segundo acreedor.",
+                    tutor: "Contempla la conformidad del primer acreedor asentada en el contrato o prestada por separado.",
+                    explanation: "Inscribir la prenda sucesiva exige el aval del primer acreedor para definir el consentimiento.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["sucesi", "acreed", "consen", "inscri", "prenda", "exige", "aval", "primer", "defini", "elige"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Examen profesional",
+                    title: "Consulta de legajo por mandatario",
+                    instruction: "Determina los tres requisitos para que un gestor matriculado revise el legajo físico de un automotor.",
+                    items: [
+                        { text: "Acreditación de la condición de mandatario mediante la presentación de la credencial vigente", correct: true },
+                        { text: "Asentamiento de los datos de identidad y matrícula en el libro de control del Registro Seccional", correct: true },
+                        { text: "Cumplimiento de las medidas de preservación documental fijadas por el Encargado", correct: true },
+                        { text: "Presentación obligatoria de la Solicitud Tipo 02 firmada por el titular registral", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Busca la credencial del mandatario, la anotación de la matrícula y el cuidado del legajo.",
+                    explanation: "Exhibir la credencial, asentar la matrícula y cuidar el legajo autoriza el examen."
+                },
+                {
+                    type: 'text',
+                    badge: "Venta con garantía",
+                    title: "Prenda sobre automotor ganancial",
+                    instruction: "Dicta el procedimiento para validar el contrato prendario cuando el bien forma parte de la sociedad conyugal.",
+                    tutor: "Aborda el consentimiento del cónyuge no titular prestado en la Solicitud Tipo 03 o por instrumento separado.",
+                    explanation: "Constituir prenda en un bien ganancial requiere el asentimiento del cónyuge conyugal.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["gananc", "asenti", "conyug", "consti", "prenda", "bien", "requie", "dicta", "proced", "valida"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Cesión de crédito",
+                    title: "Registro de endoso a favor de financiera",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "El endoso del contrato de prenda debe inscribirse en el Registro Seccional", color: "green" },
+                        { text: "El endosatario puede ejecutar la prenda sin notificar fehacientemente al deudor", color: "red" },
+                        { text: "El trámite de endoso se acompaña con el certificado de prenda original y la Solicitud Tipo 02", color: "green" },
+                        { text: "La notificación al deudor puede realizarse mediante un mensaje verbal sin constancia escrita", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Analiza los requisitos de registro y notificación fehaciente en la cesión del crédito prendario.",
+                    explanation: "Registrar el endoso con el certificado y notificar al deudor valida la cesión."
+                }
+            ],
+            practica: [
+                {
+                    type: 'checklist',
+                    badge: "Confección de minutas",
+                    title: "Llenado de la Solicitud Tipo 03",
+                    instruction: "Prescribe las tres pautas de llenado formal de la Solicitud Tipo 03 para la inscripción de prenda.",
+                    items: [
+                        { text: "Consignación precisa de los datos de acreedor", correct: true },
+                        { text: "deudor", correct: true },
+                        { text: "vehículo y condiciones del préstamo", correct: true },
+                        { text: "Certificación de firmas de las partes o del escribano si el contrato es por instrumento público", correct: true },
+                        { text: "Presentación del original del formulario junto con las dos copias no negociables", correct: true },
+                        { text: "Llenado a lápiz de los casilleros de tasas de interés para permitir modificaciones", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Selecciona los datos del préstamo, la certificación de firmas y las copias no negociables.",
+                    explanation: "Completar los datos del préstamo, certificar las firmas y adjuntar las copias formaliza la prenda."
+                },
+                {
+                    type: 'text',
+                    badge: "Gestión electrónica",
+                    title: "Certificado de dominio por plataforma SITE",
+                    instruction: "Instruye los pasos para solicitar y recibir el certificado de dominio electrónico a través del sistema web.",
+                    tutor: "Detalla el ingreso al SITE, el pago del arancel en línea y la recepción del documento con código de validación.",
+                    explanation: "Solicitar en la plataforma el certificado electrónico envía el archivo validado al correo.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["plataf", "electr", "correo", "solici", "certif", "envia", "archiv", "valida", "instru", "pasos"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: "Vías de excepción",
+                    title: "Tramitación de informe urgente",
+                    instruction: "Completar la frase<br><br>El informe urgente de dominio se presenta en las tres primeras horas mediante la Solicitud Tipo 02 junto con la Solicitud Tipo _____, quedando exenta de _____________ la firma del peticionante en este __________ complementario.",
+                    blanks: ["99", "certificación", "formulario"],
+                    tutor: "Recuerda el número de formulario complementario y la dispensa de certificación de firma.",
+                    explanation: "Adjuntar el formulario 99 exime de certificación y acelera la entrega del informe urgente."
+                },
+                {
+                    type: 'traffic',
+                    badge: "Operatoria interjurisdiccional",
+                    title: "Carga de datos en Formulario 57",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "El Formulario 57 se presenta en original y duplicado con firma certificada", color: "green" },
+                        { text: "La", color: "red" },
+                        { text: "El Registro Seccional requirente imprime el informe recibido mediante el sistema ACE", color: "green" },
+                        { text: "El Formulario 57 otorga reserva de prioridad sobre el vehículo consultado", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Repasa la presentación del Formulario 57 y su transmisión digital mediante el sistema ACE.",
+                    explanation: "La presentación del formulario 57 transmite la consulta e imprime la respuesta por ACE."
+                },
+                {
+                    type: 'text',
+                    badge: "Registro de cesiones",
+                    title: "Tramitación de endoso de prenda",
+                    instruction: "Guía la secuencia práctica para inscribir el endoso de un contrato prendario en el Registro Seccional.",
+                    tutor: "Abarca la presentación del contrato original, la Solicitud Tipo 02 y el telegrama de notificación al deudor.",
+                    explanation: "Inscribir el endoso sobre el contrato emite el nuevo certificado prendario.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["endoso", "contra", "certif", "inscri", "emite", "nuevo", "prenda", "guia", "secuen", "practi"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Cancelación de garantías",
+                    title: "Trámite de cancelación de prenda",
+                    instruction: "Reúne las tres vías o requisitos para inscribir la cancelación de un contrato de prenda inscripto.",
+                    items: [
+                        { text: "Presentación del certificado prendario con la constancia de pago o libramiento del acreedor", correct: true },
+                        { text: "Acompañamiento de la Solicitud Tipo 02 firmada por el acreedor o deudor con comprobantes", correct: true },
+                        { text: "Orden judicial de cancelación emitida por el juez de la causa en proceso ejecutivo", correct: true },
+                        { text: "Nota simple del deudor declarando haber saldado la totalidad de las cuotas", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Agrupa la constancia de pago del acreedor, la Solicitud 02 y la orden del juez.",
+                    explanation: "Presentar la orden del juez, la Solicitud 02 y el certificado saldado cancela la prenda."
+                },
+                {
+                    type: 'text',
+                    badge: "Búsqueda de vehículos",
+                    title: "Confección de Solicitud Tipo 02 para nominal",
+                    instruction: "Pauta el llenado del formulario para pedir la búsqueda de dominios pertenecientes a un titular.",
+                    tutor: "Ordena la carga del DNI o CUIT en el rubro E de declaraciones con la leyenda de informe nominal.",
+                    explanation: "Asentar los datos del titular en el formulario 02 expide el informe nominal.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["titula", "formul", "nomina", "asenta", "datos", "expide", "inform", "pauta", "llenad", "pedir"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Contralor de minutas",
+                    title: "Verificación de firmas en prenda",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "Las firmas en el contrato de prenda deben estar certificadas según las reglas del Digesto", color: "green" },
+                        { text: "La certificación de firma de las partes vence a los 30 días de su otorgamiento", color: "red" },
+                        { text: "El Encargado de Registro puede certificar la firma de las partes al ingresar el trámite", color: "green" },
+                        { text: "Si el acreedor es un banco oficial no se requiere verificar la representación del apoderado", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Considera la validez de la certificación de firmas y los controles de representación en la prenda.",
+                    explanation: "Certificar la firma del acreedor ante el encargado valida la minuta prendaria."
+                },
+                {
+                    type: 'text',
+                    badge: "Acreditación de fondos",
+                    title: "Respaldo tributario en contratos prendarios",
+                    instruction: "Desglosa la documentación a presentar cuando el monto garantizado supera el umbral de UIF.",
+                    tutor: "Considera la declaración jurada de origen de fondos y las certificaciones contables legalizadas.",
+                    explanation: "Aportar el respaldo sobre el origen de fondos cumple con el umbral legal.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["respal", "fondos", "umbral", "aporta", "origen", "cumple", "legal", "desglo", "docume", "presen"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Finalización de trámite",
+                    title: "Armado de legajo y entrega de prenda",
+                    instruction: "Compila las tres acciones de cierre para entregar la documentación del contrato de prenda registrado.",
+                    items: [
+                        { text: "Control de la liquidación de aranceles y sellados de ley fijados por el cuadro tarifario", correct: true },
+                        { text: "Firma y sellado del contrato original y expedición del triplicado de la Solicitud Tipo 03", correct: true },
+                        { text: "Registro del número de inscripción de la prenda en la Hoja de Registro del automotor", correct: true },
+                        { text: "Devolución de la Solicitud Tipo 08 de compraventa sin registrar", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Selecciona el cobro de aranceles, la firma del contrato original con triplicado y el asiento en el legajo.",
+                    explanation: "Liquidar aranceles, sellar el contrato y asentar en el legajo cierra la inscripción."
+                }
+            ]
+        };
 
-    // ===================== SÍNTESIS =====================
-    sintesis: [
-        {
-            type: 'text',
-            badge: 'Estado jurídico del automotor',
-            title: 'Finalidad del certificado de dominio',
-            instruction: 'Explicá para qué se solicita el certificado de estado de dominio de un automotor.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('certific')) c++; // certificado
-                if (v.includes('domini')) c++; // dominio
-                if (v.includes('situacion')) c++; // situación
-                if (v.includes('juridic')) c++; // jurídica
-                if (v.includes('registr')) c++; // registro
-                if (v.includes('titular')) c++; // titular (extra)
-                if (v.includes('gravamen')) c++; // gravámenes (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en conocer qué consta oficialmente en el legajo.',
-            explanation: 'El certificado de dominio permite conocer la situación jurídica del automotor que surge del registro, incluyendo datos del titular y posibles gravámenes.'
-        },
-        {
-            type: 'text',
-            badge: 'Prioridad registral',
-            title: 'Efecto del bloqueo',
-            instruction: '¿Qué efecto produce el bloqueo registral otorgado por el certificado de dominio?',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('bloque')) c++; // bloqueo
-                if (v.includes('registral')) c++; // registral
-                if (v.includes('priorid')) c++; // prioridad
-                if (v.includes('vigenc')) c++; // vigencia
-                if (v.includes('suspend')) c++; // suspendiendo (extra)
-                if (v.includes('modific')) c++; // modificar (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en qué ocurre con otros trámites durante ese plazo.',
-            explanation: 'El bloqueo registral otorga prioridad durante su vigencia, suspendiendo otros trámites que intenten modificar la situación jurídica del automotor.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Alcance del certificado',
-            title: 'Información que contiene',
-            instruction: 'Marcá los datos que deben constar en un certificado de dominio.',
-            items: [
-                { text: 'Datos del automotor', correct: true },
-                { text: 'Valor de mercado', correct: false },
-                { text: 'Gravámenes existentes', correct: true },
-                { text: 'Datos del titular', correct: true }
-            ],
-            tutor: 'Pensá en la información jurídica, no comercial.',
-            explanation: 'El certificado de dominio incluye datos del titular, del automotor y la existencia de gravámenes registrados.'
-        },
-        {
-            type: 'text',
-            badge: 'Vigencia del certificado',
-            title: 'Plazo de prioridad',
-            instruction: 'Explicá cuál es el plazo de vigencia del certificado de dominio y por qué es relevante.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('vigenc')) c++; // vigencia
-                if (v.includes('quinc')) c++; // quince
-                if (v.includes('15')) c++; // 15 (alternativa numérica)
-                if (v.includes('dia')) c++; // días
-                if (v.includes('priorid')) c++; // prioridad
-                if (v.includes('habil')) c++; // hábiles (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en un plazo limitado que protege el trámite.',
-            explanation: 'El certificado de dominio tiene una vigencia de quince días hábiles y otorga prioridad para realizar trámites durante ese período.'
-        },
-        {
-            type: 'blanks',
-            badge: 'Pedido de informes',
-            title: 'Diferencia con el certificado',
-            instruction: 
-                'Completá las frases.<br><br>' +
-                'El pedido de informe de dominio se realiza mediante la Solicitud Tipo __________.<br>' +
-                'A diferencia del certificado, el informe no otorga __________ registral.',
-            blanks: ['02', 'prioridad'],
-            tutor: 'Pensá en el efecto que no se produce.',
-            explanation: 'El informe de dominio se solicita con la Solicitud Tipo 02 y no otorga prioridad registral.'
-        },
-        {
-            type: 'text',
-            badge: 'Interés legítimo',
-            title: 'Requisito para solicitar informes',
-            instruction: '¿Qué se entiende por interés legítimo al solicitar un informe de dominio?',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('interes')) c++; // interés
-                if (v.includes('legitim')) c++; // legítimo
-                if (v.includes('solicit')) c++; // solicitante, solicita
-                if (v.includes('caracter')) c++; // carácter
-                if (v.includes('motiv')) c++; // motivo (extra)
-                if (v.includes('expli')) c++; // explique (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en justificar por qué se pide el informe.',
-            explanation: 'El interés legítimo implica que el solicitante explique el motivo y el carácter por el cual solicita el informe de dominio.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Modalidades de consulta',
-            title: 'Formas de acceder a la información',
-            instruction: 'Marcá modalidades válidas para consultar la situación registral de un automotor.',
-            items: [
-                { text: 'Certificado de dominio', correct: true },
-                { text: 'Declaración jurada privada', correct: false },
-                { text: 'Pedido de informe', correct: true },
-                { text: 'Consulta de legajo', correct: true }
-            ],
-            tutor: 'Pensá en opciones previstas por el Registro.',
-            explanation: 'La situación registral puede conocerse mediante pedido de informe, consulta de legajo o certificado de dominio.'
-        },
-        {
-            type: 'text',
-            badge: 'Consulta de legajo',
-            title: 'Características del trámite',
-            instruction: 'Explicá en qué consiste la consulta de legajo registral.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('consult')) c++; // consulta
-                if (v.includes('legaj')) c++; // legajo
-                if (v.includes('inform')) c++; // información
-                if (v.includes('verbal')) c++; // verbal
-                if (v.includes('registr')) c++; // Registro
-                if (v.includes('escrit')) c++; // escrito (extra, 'sin informe escrito')
-                return c >= 2;
-            },
-            tutor: 'Pensá en acceso sin entrega de documentación escrita.',
-            explanation: 'La consulta de legajo permite obtener información verbal del Registro sobre la situación del automotor, sin emisión de informe escrito.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Informes registrales',
-            title: 'Características principales',
-            instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'El pedido de informe impide anotar embargos posteriores.', color: 'red' },
-                { text: 'El certificado de dominio bloquea el legajo.', color: 'green' },
-                { text: 'Ambos informan la situación jurídica del automotor.', color: 'green' }
-            ],
-            tutor: 'Pensá en bloqueo y ausencia de prioridad.',
-            explanation: 'El certificado bloquea el legajo, el informe no otorga prioridad y ambos informan la situación jurídica del automotor.'
-        },
-        {
-            type: 'text',
-            badge: 'Utilidad práctica',
-            title: 'Función preventiva del informe',
-            instruction: 'Explicá por qué es importante solicitar información registral antes de constituir una prenda.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('inform')) c++; // información
-                if (v.includes('registral')) c++; // registral
-                if (v.includes('prevenc')) c++; // prevención, prevenir
-                if (v.includes('prend')) c++; // prenda
-                if (v.includes('verific')) c++; // verificar
-                if (v.includes('riesg')) c++; // riesgos (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en evitar riesgos legales.',
-            explanation: 'Solicitar información registral permite prevenir riesgos y verificar la situación del automotor antes de constituir una prenda.'
-        },
-    ],
-
-    // ===================== ANÁLISIS CRÍTICO =====================
-    analisis: [
-        {
-            type: 'text',
-            badge: 'Evaluación previa del automotor',
-            title: 'Importancia del certificado de dominio',
-            instruction: 'Analizá por qué el certificado de dominio es clave antes de constituir una prenda.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('certific')) c++; // certificado
-                if (v.includes('domini')) c++; // dominio
-                if (v.includes('priorid')) c++; // prioridad
-                if (v.includes('segurid')) c++; // seguridad
-                if (v.includes('juridic')) c++; // jurídica
-                if (v.includes('evit')) c++; // evitando (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en protección frente a otros trámites.',
-            explanation: 'El certificado de dominio otorga prioridad y aporta seguridad jurídica, evitando que otros trámites modifiquen la situación del automotor.'
-        },
-        {
-            type: 'text',
-            badge: 'Diferencias informativas',
-            title: 'Certificado versus informe',
-            instruction: 'Explicá por qué el informe de dominio no reemplaza al certificado de dominio.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('inform')) c++; // informe, información
-                if (v.includes('bloque')) c++; // bloqueo
-                if (v.includes('priorid')) c++; // prioridad
-                if (v.includes('certific')) c++; // certificado (extra)
-                if (v.includes('gener')) c++; // genera (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en lo que uno hace y el otro no.',
-            explanation: 'El informe de dominio brinda información, pero no genera bloqueo ni prioridad, a diferencia del certificado de dominio.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Uso incorrecto de informes',
-            title: 'Riesgos para la prenda',
-            instruction: 'Marcá riesgos de constituir una prenda solo con un informe de dominio.',
-            items: [
-                { text: 'Anulación automática del contrato', correct: false },
-                { text: 'Pérdida de prioridad', correct: true },
-                { text: 'Ingreso de embargos posteriores', correct: true },
-                { text: 'Falta de bloqueo registral', correct: true }
-            ],
-            tutor: 'Pensá en lo que puede pasar después.',
-            explanation: 'Sin certificado de dominio pueden ingresar embargos posteriores, perderse la prioridad y no existir bloqueo registral.'
-        },
-        {
-            type: 'text',
-            badge: 'Vigencia limitada',
-            title: 'Gestión del plazo',
-            instruction: 'Analizá cómo influye la vigencia del certificado de dominio en la planificación del trámite.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('vigenc')) c++; // vigencia
-                if (v.includes('plaz')) c++; // plazo
-                if (v.includes('priorid')) c++; // prioridad
-                if (v.includes('gestion')) c++; // gestionar (extra)
-                if (v.includes('manten')) c++; // mantener (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en actuar dentro del tiempo disponible.',
-            explanation: 'La vigencia del certificado obliga a gestionar el trámite dentro del plazo para mantener la prioridad registral.'
-        },
-        {
-            type: 'blanks',
-            badge: 'Solicitud Tipo 02',
-            title: 'Función y alcance',
-            instruction: 
-                'Completá las frases.<br><br>' +
-                'La Solicitud Tipo 02 permite pedir __________ de dominio.<br>' +
-                'Este pedido no genera __________ registral.',
-            blanks: ['informes', 'prioridad'],
-            tutor: 'Pensá en información sin bloqueo.',
-            explanation: 'La Solicitud Tipo 02 permite pedir informes de dominio, pero no genera prioridad registral.'
-        },
-        {
-            type: 'text',
-            badge: 'Intervención del mandatario',
-            title: 'Requisitos en la solicitud',
-            instruction: 'Explicá qué debe aclarar un mandatario al solicitar un informe de dominio.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('mandatari')) c++; // mandatario
-                if (v.includes('caracter')) c++; // carácter
-                if (v.includes('represent')) c++; // representa
-                if (v.includes('aclar')) c++; // aclarar (extra)
-                if (v.includes('solicit')) c++; // solicitar (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en cómo se identifica ante el Registro.',
-            explanation: 'El mandatario debe aclarar su carácter y a quién representa al solicitar el informe de dominio.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Tipos de informes',
-            title: 'Modalidades disponibles',
-            instruction: 'Marcá tipos de informes previstos en el régimen registral.',
-            items: [
-                { text: 'Informe urgente', correct: true },
-                { text: 'Informe comercial', correct: false },
-                { text: 'Informe histórico', correct: true },
-                { text: 'Informe nominal', correct: true }
-            ],
-            tutor: 'Pensá en informes reconocidos por el Registro.',
-            explanation: 'El sistema registral prevé informes histórico, nominal y urgente, según el alcance solicitado.'
-        },
-        {
-            type: 'text',
-            badge: 'Informe urgente',
-            title: 'Utilidad práctica',
-            instruction: '¿Cuándo resulta conveniente solicitar un informe de estado de dominio urgente?',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('urgent')) c++; // urgente
-                if (v.includes('rapid')) c++; // rapidez, rápido
-                if (v.includes('mism')) c++; // mismo (día)
-                if (v.includes('dia')) c++; // día
-                if (v.includes('necesit')) c++; // necesita (extra)
-                if (v.includes('inmediat')) c++; // inmediata (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en situaciones que no admiten espera.',
-            explanation: 'El informe urgente es útil cuando se necesita rapidez, ya que se expide el mismo día de su solicitud.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Análisis de prioridad',
-            title: 'Efectos registrales',
-            instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'La vigencia del certificado es limitada.', color: 'green' },
-                { text: 'El informe de dominio bloquea el legajo.', color: 'red' },
-                { text: 'El certificado de dominio otorga prioridad registral.', color: 'green' }
-            ],
-            tutor: 'Pensá en bloqueo y plazo.',
-            explanation: 'El certificado de dominio otorga prioridad, el informe no bloquea y la vigencia es limitada.'
-        },
-        {
-            type: 'text',
-            badge: 'Rol del gestor',
-            title: 'Decisiones estratégicas',
-            instruction: '¿Cómo influye el criterio del gestor en la correcta constitución de una prenda?',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('criteri')) c++; // criterio
-                if (v.includes('profesional')) c++; // profesional
-                if (v.includes('prevenc')) c++; // prevención, prevenir
-                if (v.includes('prend')) c++; // prenda
-                if (v.includes('riesg')) c++; // riesgos (extra)
-                if (v.includes('asegur')) c++; // asegurar (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en anticiparse a riesgos.',
-            explanation: 'El criterio profesional del gestor permite prevenir riesgos y asegurar una correcta constitución de la prenda.'
-        },
-    ],
-
-    // ===================== ESCENARIOS =====================
-    escenarios: [
-        {
-            type: 'text',
-            badge: 'Solicitud de crédito prendario',
-            title: 'Verificación previa del dominio',
-            instruction: 'Un cliente desea constituir una prenda para obtener un crédito. Analizá cómo debe proceder el gestor antes de iniciar el trámite.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('certific')) c++; // certificado
-                if (v.includes('domini')) c++; // dominio
-                if (v.includes('priorid')) c++; // prioridad
-                if (v.includes('verific')) c++; // verificación, verificar
-                if (v.includes('situacion')) c++; // situación (extra)
-                if (v.includes('solicit')) c++; // solicitar (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en asegurar la situación jurídica antes de avanzar.',
-            explanation: 'El gestor debe solicitar el certificado de dominio para verificar la situación jurídica del automotor y asegurar prioridad antes de constituir la prenda.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Conductas profesionales',
-            title: 'Uso correcto de informes',
-            instruction: 'Indicá si las conductas son correctas o incorrectas.',
-            items: [
-                { text: 'Constituir la prenda solo con un informe de dominio.', color: 'red' },
-                { text: 'Solicitar certificado de dominio antes de inscribir la prenda.', color: 'green' },
-                { text: 'Controlar la vigencia del certificado solicitado.', color: 'green' }
-            ],
-            tutor: 'Pensá en prioridad y seguridad jurídica.',
-            explanation: 'La conducta correcta implica solicitar certificado de dominio, controlar su vigencia y no basarse solo en informes.'
-        },
-        {
-            type: 'text',
-            badge: 'Plazo del certificado',
-            title: 'Impacto en la gestión',
-            instruction: 'Analizá qué ocurre si vence el certificado de dominio antes de inscribir la prenda.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('vencimient')) c++; // vencimiento, vence
-                if (v.includes('priorid')) c++; // prioridad
-                if (v.includes('tramit')) c++; // trámite
-                if (v.includes('pierd')) c++; // pierde (extra)
-                if (v.includes('nuev')) c++; // nuevo (extra)
-                if (v.includes('solicit')) c++; // solicitar (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en la pérdida del efecto protector.',
-            explanation: 'Si el certificado vence, se pierde la prioridad y debe solicitarse uno nuevo antes de continuar el trámite de prenda.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Riesgos del vencimiento',
-            title: 'Consecuencias registrales',
-            instruction: 'Marcá consecuencias del vencimiento del certificado de dominio.',
-            items: [
-                { text: 'Necesidad de nuevo certificado', correct: true },
-                { text: 'Bloqueo automático', correct: false },
-                { text: 'Pérdida de prioridad', correct: true },
-                { text: 'Ingreso de nuevos gravámenes', correct: true }
-            ],
-            tutor: 'Pensá en lo que deja de proteger al trámite.',
-            explanation: 'El vencimiento genera pérdida de prioridad, permite ingreso de gravámenes y obliga a solicitar un nuevo certificado.'
-        },
-        {
-            type: 'text',
-            badge: 'Informe urgente',
-            title: 'Uso en operaciones inmediatas',
-            instruction: '¿En qué situación resulta útil solicitar un informe de dominio urgente en una operación prendaria?',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('urgent')) c++; // urgente
-                if (v.includes('rapid')) c++; // rapidez
-                if (v.includes('inform')) c++; // información
-                if (v.includes('inmediat')) c++; // inmediata (extra)
-                if (v.includes('mism')) c++; // mismo (día) (extra)
-                if (v.includes('priorid')) c++; // prioridad (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en tiempos ajustados.',
-            explanation: 'El informe urgente resulta útil cuando se necesita información rápida para una operación inmediata, aunque no otorgue prioridad.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Alcance de los informes',
-            title: 'Limitaciones prácticas',
-            instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'El informe urgente otorga bloqueo registral.', color: 'red' },
-                { text: 'El informe urgente se expide el mismo día.', color: 'green' },
-                { text: 'El informe urgente reemplaza al certificado de dominio.', color: 'red' }
-            ],
-            tutor: 'Pensá en rapidez sin prioridad.',
-            explanation: 'El informe urgente se expide rápido, pero no reemplaza al certificado ni otorga bloqueo registral.'
-        },
-        {
-            type: 'text',
-            badge: 'Interés legítimo',
-            title: 'Análisis del solicitante',
-            instruction: 'Analizá por qué el Registro exige interés legítimo al pedir un informe de dominio.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('interes')) c++; // interés
-                if (v.includes('legitim')) c++; // legítimo
-                if (v.includes('justific')) c++; // justificación, justifica
-                if (v.includes('solicit')) c++; // solicitud
-                if (v.includes('control')) c++; // controlar (extra)
-                if (v.includes('uso')) c++; // uso (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en evitar consultas indiscriminadas.',
-            explanation: 'El interés legítimo justifica la solicitud y permite al Registro controlar el uso adecuado de la información.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Solicitud por mandatario',
-            title: 'Datos obligatorios',
-            instruction: 'Marcá datos que debe consignar un mandatario al pedir un informe.',
-            items: [
-                { text: 'Destino del crédito', correct: false },
-                { text: 'Carácter con el que actúa', correct: true },
-                { text: 'Datos del automotor', correct: true },
-                { text: 'Representado', correct: true }
-            ],
-            tutor: 'Pensá en identificación y representación.',
-            explanation: 'El mandatario debe indicar su carácter, a quién representa y los datos del automotor solicitado.'
-        },
-        {
-            type: 'text',
-            badge: 'Prenda con gravámenes',
-            title: 'Decisión del gestor',
-            instruction: 'Analizá cómo debe actuar el gestor si el certificado de dominio informa la existencia de otros gravámenes.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('gravamen')) c++; // gravámenes
-                if (v.includes('evalu')) c++; // evaluación, evaluar
-                if (v.includes('prend')) c++; // prenda
-                if (v.includes('priorid')) c++; // prioridad (extra)
-                if (v.includes('convenienc')) c++; // conveniencia (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en el orden de prioridades.',
-            explanation: 'Ante otros gravámenes, el gestor debe evaluar la conveniencia de la prenda y su prioridad antes de continuar.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Evaluación final',
-            title: 'Seguridad jurídica',
-            instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'La prioridad protege la constitución de la prenda.', color: 'green' },
-                { text: 'La prenda puede inscribirse sin verificar gravámenes.', color: 'red' },
-                { text: 'El certificado de dominio aporta seguridad jurídica.', color: 'green' }
-            ],
-            tutor: 'Pensá en prevención y control.',
-            explanation: 'La seguridad jurídica se logra verificando gravámenes y asegurando prioridad antes de constituir la prenda.'
-        },
-    ],
-
-    // ===================== PRÁCTICA =====================
-    practica: [
-        {
-            type: 'checklist',
-            badge: 'Inicio del trámite prendario',
-            title: 'Controles previos indispensables',
-            instruction: 'Marcá los controles que el gestor debe realizar antes de iniciar una prenda.',
-            items: [
-                { text: 'Solicitar certificado de dominio', correct: true },
-                { text: 'Constituir prenda sin bloqueo', correct: false },
-                { text: 'Verificar vigencia del certificado', correct: true },
-                { text: 'Analizar gravámenes existentes', correct: true }
-            ],
-            tutor: 'Pensá en asegurar prioridad y conocer riesgos.',
-            explanation: 'El inicio correcto exige solicitar certificado de dominio, verificar su vigencia y analizar gravámenes para asegurar prioridad.'
-        },
-        {
-            type: 'text',
-            badge: 'Constitución de la prenda',
-            title: 'Elementos esenciales del acto prendario',
-            instruction: 'Explicá qué elementos deben verificarse para que la constitución de una prenda sea válida.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('prend')) c++; // prenda
-                if (v.includes('part')) c++; // partes
-                if (v.includes('oblig')) c++; // obligación
-                if (v.includes('garantiz')) c++; // garantizada (extra)
-                if (v.includes('identific')) c++; // identificarse (extra)
-                if (v.includes('vinc')) c++; // vincularla (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en qué se garantiza y quiénes intervienen.',
-            explanation: 'Para que la prenda sea válida deben identificarse correctamente las partes, establecer la obligación garantizada y vincularla al automotor afectado.'
-        },
-        {
-            type: 'blanks',
-            badge: 'Solicitudes registrales',
-            title: 'Uso correcto',
-            instruction: 
-                'Completá las frases.<br><br>' +
-                'El certificado de dominio otorga __________ registral.<br>' +
-                'El informe de dominio solo brinda __________.',
-            blanks: ['prioridad', 'informacion'],
-            tutor: 'Pensá en efecto y alcance de cada pedido.',
-            explanation: 'El certificado de dominio otorga prioridad registral, mientras que el informe solo brinda información.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Control de vigencia',
-            title: 'Efectos del vencimiento',
-            instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'Debe solicitarse un nuevo certificado si vence.', color: 'green' },
-                { text: 'La prenda puede inscribirse igual con certificado vencido.', color: 'red' },
-                { text: 'El vencimiento del certificado elimina la prioridad.', color: 'green' }
-            ],
-            tutor: 'Pensá en el plazo y su impacto.',
-            explanation: 'El vencimiento elimina la prioridad y obliga a solicitar un nuevo certificado antes de inscribir la prenda.'
-        },
-        {
-            type: 'text',
-            badge: 'Evaluación de riesgos',
-            title: 'Gravámenes existentes',
-            instruction: 'Explicá cómo influyen los gravámenes previos en la constitución de una prenda.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('gravamen')) c++; // gravámenes
-                if (v.includes('priorid')) c++; // prioridad
-                if (v.includes('evalu')) c++; // evaluación, evaluarse
-                if (v.includes('prend')) c++; // prenda (extra)
-                if (v.includes('influy')) c++; // influyen (extra)
-                if (v.includes('exist')) c++; // existentes (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en el orden registral.',
-            explanation: 'Los gravámenes existentes influyen en la prioridad y deben evaluarse antes de constituir una prenda.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Informe de dominio',
-            title: 'Usos prácticos',
-            instruction: 'Marcá situaciones en las que resulta útil solicitar un informe de dominio.',
-            items: [
-                { text: 'Consulta previa sin bloqueo', correct: true },
-                { text: 'Otorgar prioridad registral', correct: false },
-                { text: 'Análisis informativo inicial', correct: true },
-                { text: 'Verificación rápida', correct: true }
-            ],
-            tutor: 'Pensá en información sin efectos registrales.',
-            explanation: 'El informe de dominio es útil para consultas previas, análisis informativo y verificación rápida sin prioridad.'
-        },
-        {
-            type: 'text',
-            badge: 'Rol del gestor',
-            title: 'Prevención de errores',
-            instruction: '¿Cómo puede el gestor prevenir errores en la constitución de una prenda?',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('control')) c++; // control
-                if (v.includes('prevenc')) c++; // prevención
-                if (v.includes('gestion')) c++; // gestión
-                if (v.includes('plaz')) c++; // plazos (extra)
-                if (v.includes('document')) c++; // documentación (extra)
-                if (v.includes('anticip')) c++; // anticiparse (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en anticiparse a problemas.',
-            explanation: 'El gestor previene errores mediante control, prevención y correcta gestión de la documentación y plazos.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Uso de informes',
-            title: 'Alcances reales',
-            instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'El certificado de dominio bloquea el legajo.', color: 'green' },
-                { text: 'El informe urgente otorga prioridad.', color: 'red' },
-                { text: 'El informe urgente se entrega el mismo día.', color: 'green' }
-            ],
-            tutor: 'Pensá en rapidez y efectos registrales.',
-            explanation: 'El informe urgente es rápido pero no otorga prioridad, mientras que el certificado bloquea el legajo.'
-        },
-        {
-            type: 'text',
-            badge: 'Inscripción de la prenda',
-            title: 'Cierre del trámite',
-            instruction: 'Explicá qué condiciones deben cumplirse para cerrar correctamente la inscripción de una prenda.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('inscri')) c++; // inscripción
-                if (v.includes('priorid')) c++; // prioridad
-                if (v.includes('registr')) c++; // registro
-                if (v.includes('document')) c++; // documentación (extra)
-                if (v.includes('complet')) c++; // completa (extra)
-                if (v.includes('vigent')) c++; // vigente (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en requisitos completos y vigentes.',
-            explanation: 'La inscripción correcta requiere documentación completa, prioridad vigente y presentación adecuada en el registro.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Evaluación final',
-            title: 'Prenda correctamente constituida',
-            instruction: 'Marcá indicadores de una prenda correctamente constituida.',
-            items: [
-                { text: 'Falta de control previo', correct: false },
-                { text: 'Prioridad asegurada', correct: true },
-                { text: 'Gravámenes evaluados', correct: true },
-                { text: 'Certificado vigente', correct: true }
-            ],
-            tutor: 'Pensá en control, análisis y prioridad.',
-            explanation: 'Una prenda correcta se basa en certificado vigente, prioridad asegurada y evaluación de gravámenes.'
-        }
-    ]
-};
-
-        let currentModule = '';
+let currentModule = '';
         let currentIndex = 0;
         let attemptCount = 0;
         let lastAudioModule = null;
